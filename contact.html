@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Contact</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+            <h5><a href="index.html" class="heading-title">RAMEN SAMANTA</a></h5>
+            <nav>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+<br>
+<div class="contact-page">
+    <div class="profile-section">
+        <div class="image-container">
+            <img src="image/3d pr.jpg" alt="Profile Photo" class="profile-img">
+        </div>
+        
+        <div class="social-icons">
+            <a href="https://www.linkedin.com/in/ramen-samanta-3a59a1254/" target="_blank" class="icon-badge">
+                <i class="fab fa-linkedin-in"></i>
+                <span class="tooltip">LinkedIn</span>
+            </a>
+            <div class="icon-badge">
+                <a href="https://github.com/Ramensamanta" target="_blank" class="icon-badge"><i class="fab fa-github"></i><span class="tooltip">GitHub</span></a></div>
+                <div class="icon-badge">
+                <a href="https://www.instagram.com/radradhe6223/?hl=en" target="_blank" class="icon-badge"><i class="far fa-envelope"></i><span class="tooltip">Email</span></a></div>
+                 <div class="icon-badge">
+                <a href="https://www.instagram.com/radradhe6223/?hl=en" target="_blank" class="icon-badge"><i class="fab fa-instagram"></i><span class="tooltip">Instagram</span></a></div>
+               
+           
+        </div>
+        
+        <!-- <div class="mail-icon">
+            <i class="far fa-envelope"></i>
+        </div> -->
+    </div>
+
+    <div class="form-section">
+        <h1 class="main-title">Get in Touch!</h1>
+        
+        <form id="contactForm">
+            <input type="hidden" name="custom_date" id="custom_date">
+
+            <div class="input-group">
+                <label>Full Name</label>
+                <input type="text" name="name" placeholder="Anna Oldenburg" required>
+            </div>
+
+            <div class="input-group">
+                <label>Email Address</label>
+                <input type="email" name="email" placeholder="annaofarendelle@ice.in" required>
+            </div>
+
+            <div class="input-group">
+                <label>I wanna tell you...</label>
+                <textarea name="message" rows="6" placeholder="It's getting too cold here..." required></textarea>
+            </div>
+
+            <div class="button-container">
+                <button type="submit" class="submit-btn" id="submit-btn">Submit Form</button>
+            </div>
+        </form>
+    </div>
+</div>
+<br>
+    <footer>
+        <div class="container">
+            <p class="copyright">&copy; 2026 Ramen Samanta. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS Code for this form -->
+     <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+
+    <script type="text/javascript">
+        (function() {
+            // Replace with your Public Key
+            emailjs.init("YmmpZtfw4FI79Jj88"); 
+        })();
+
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const btn = document.querySelector('.submit-btn');
+            btn.innerText = 'Sending...';
+
+            // Create the date format: "Tuesday, Jan 20, 2026"
+            const options = { weekday: 'long', year: 'numeric', month: 'short', day: 'numeric' };
+            const formattedDate = new Date().toLocaleDateString("en-US", options);
+            document.getElementById('custom_date').value = formattedDate;
+
+            // Send to YOU (Notification)
+            emailjs.sendForm('service_ld1pudp', 'template_vevpxgo', this)
+                .then(() => {
+                    // Send AUTO-REPLY to USER
+                    return emailjs.sendForm('service_ld1pudp', 'template_jrjkhx2', this);
+                })
+                .then(() => {
+                    alert('Success! Message sent and auto-reply delivered.');
+                    btn.innerText = 'Submit Form';
+                    this.reset();
+                })
+                .catch((error) => {
+                    alert('Error: ' + JSON.stringify(error));
+                    btn.innerText = 'Submit Form';
+                });
+        });
+    </script>
+</body>
+</html>

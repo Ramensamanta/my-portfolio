@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Name - Experience & Training</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="main-header">
+        <div class="container">
+             <h5><a href="index.html" class="heading-title">RAMEN SAMANTA</a></h5>
+            <nav>
+                <ul>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="education.html">Education</a></li>
+                    <li><a href="experience.html">Experience</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+   
+
+
+    <section class="section">
+        <div class="container">
+            
+            <h3> Training Programs </h3>
+            
+            <div class="experience-item">
+                <div class="edu-left">
+                <h5>3D Printing & Reverse Engineering Technology</h5>
+                <p class="company"><strong>Webel Technology Limited (WTL)</strong> | Cooch Behar Government Engineering College,</p>
+                <p class="duration">August 2025 – September 2025</p>
+                <ul id="pointsList">
+                    <li>Completed practical training in 3D Printing and Additive Manufacturing Technology.</li>
+                    <li>Designed 3D models using FreeCAD for parametric and mechanical part design.</li>
+                    <li>Converted designs into printable formats (STL) with proper tolerances.</li>
+                    <li>Performed slicing operations using slicing software to generate efficient G-code.</li>
+                    <li>Optimized parameters such as layer height, infill density, supports, and print speed.</li>
+                    <li>Used Vision Pro / 3D scanning tools to scan real-world objects and convert them into printable models.</li>
+                    <li>Processed scanned meshes for cleanup, alignment, and scaling before printing.</li>
+                    <li>Handled printer setup including bed leveling, nozzle calibration, and material loading.</li>
+                    <li>Worked with materials like PLA and ABS for prototype development.</li>
+                    <li>Troubleshot common issues such as warping, poor adhesion, stringing, and dimensional errors.</li>
+                    <li>Completed printing of functional parts and prototypes with post-processing and finishing.</li>
+                    <li>Followed safety and quality standards during design and fabrication.</li>
+                </ul>
+                  <button id="toggleBtn">See More</button>
+             </div>
+                   <div class="edu-right">
+                      <img src="image/webel.png" alt="Webel Technology Limited">
+                    </div>
+            </div>
+
+            
+
+            <!-- -->
+            <div class="experience-item">
+                <div class="edu-left">
+                <h5>Microwave Laboratory</h5>
+                <p class="company"><strong>Indian Railway , South Eastern Railway</strong> | Kharagpur</p>
+                <p class="duration">June 2025 – July 2025
+                </p>
+                <ul id="pointsList1">
+                    <li>Gained hands-on experience with microwave components and measurement techniques.</li>
+                   
+                    <li>Performed experiments on VSWR measurement, impedance matching, and frequency determination.</li>
+                    <li>Analyzed standing wave patterns using slotted lines.</li>
+                    <li>Measured microwave power and wavelength in different setups.</li>
+                    <li>Worked with directional couplers and detectors for signal analysis.</li>
+                    <li>Learned the basics of microwave communication systems and transmission lines.</li>
+                    <li>Calibrated and handled microwave test instruments safely and accurately.</li>
+                    <li>Improved understanding of high-frequency signal behavior and losses.</li>
+                    <li>Developed practical skills in RF/microwave circuit testing and troubleshooting.</li>
+                </ul>
+                <button id="toggleBtn1">See More</button>
+            </div>
+             <div class="edu-right">
+                      <img src="image/Indian_Railways.png" alt="Indian Railways">
+                    </div>
+            </div>
+
+            <hr style="margin-top: 50px; margin-bottom: 50px;"> 
+
+            <h3> Certifications & Training</h3>
+            
+            <div class="training-item">
+                <div class="training-details">
+                    <li><h4>3D Printing & Reverse Engineering Technology</h4></li>
+                    <p class="issuer">Funded by : Ministry of Electronics & Information Technology (MeitY), Government of India, conducted under Webel Technology Limited (WTL) and In-Association with Cooch Behar Government Engineering College</p>
+                    <p class="date-completed">Completed: September 2025</p>
+                    <a href="https://drive.google.com/file/d/1W7SZuqLGn2_W4qF7PAEph6tD9jp0YTf2/view?usp=drivesdk" target="_blank" class="cert-link">Verify Certificate &rarr;</a>
+                </div>
+                <div class="training-photo-container">
+                   <!-- <img src="certificate1.jpg" alt="Photo of Data Analytics Certificate" class="training-photo">-->
+                </div>
+            </div>
+
+            <div class="training-item">
+                <div class="training-details">
+                    <li><h4>Microwave Laboratory</h4></li>
+                    <p class="issuer">Conducted by: Indian Railways , South Eastern Railway, KGP</p>
+                    <p class="date-completed">Completed: July 2025</p>
+                    <a href="https://drive.google.com/file/d/1Z1AZxc_W-SOgvcshUCVY3q91OE2n7rCj/view?usp=drivesdk" target="_blank" class="cert-link">Verify Certificate &rarr;</a>
+                </div>
+                <div class="training-photo-container">
+                    <!-- <img src="image/ir training.jpeg" alt="Photo from Leadership Training Event" class="training-photo"> -->
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="copyright">&copy; 2026 Ramen Samanta. All rights reserved.</p>
+        </div>
+    </footer>
+
+     <script>
+  const list = document.getElementById("pointsList");
+  const btn = document.getElementById("toggleBtn");
+  
+
+  const items = list.querySelectorAll("li");
+  const visibleCount = 4;
+  
+
+  // Hide extra items initially
+  items.forEach((item, index) => {
+    if (index >= visibleCount) {
+      item.style.display = "none";
+    }
+  });
+    
+
+  let expanded = false;
+
+  btn.addEventListener("click", () => {
+    expanded = !expanded;
+    
+
+    items.forEach((item, index) => {
+      if (index >= visibleCount) {
+        item.style.display = expanded ? "list-item" : "none";
+      }
+    });
+
+    btn.textContent = expanded ? "See Less" : "See More";
+  });
+  //for 2nd experiences
+  const list1 = document.getElementById("pointsList1");
+  const btn1 = document.getElementById("toggleBtn1");
+  const items1 = list1.querySelectorAll("li");
+  const visibleCount1 = 4;
+  items1.forEach((item, index) => {
+    if (index >= visibleCount1) {
+      item.style.display = "none";
+    }
+  });
+let expanded1 = false;
+   btn1.addEventListener("click", () => {
+    expanded1 = !expanded1;
+    
+
+    items1.forEach((item, index) => {
+      if (index >= visibleCount1) {
+        item.style.display = expanded1 ? "list-item" : "none";
+      }
+    });
+
+    btn1.textContent = expanded1 ? "See Less" : "See More";
+  });
+</script>
+</body>
+</html>
